@@ -35,6 +35,15 @@ The file line is an envelope around your payload:
 - Each accepted payload gets `202` and one compact JSON line.
 - Files are opened append-only. A new sequence starts when the next line would exceed `--max-bytes`.
 - Restarting the process reopens the latest `webhook-*.jsonl` file in `--dir`.
+- A payload larger than `--max-bytes` still gets its own file rather than being split.
+
+## file layout
+
+inbox/
+  webhook-000001.jsonl
+  webhook-000002.jsonl
+
+Each line is independent. No index or lock file is written.
 
 ## exit codes
 
